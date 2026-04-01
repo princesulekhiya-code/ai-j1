@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Nexus - Resume Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            background-image: 
+                linear-gradient(135deg, rgba(0,0,255,0.2) 0%, rgba(255,0,255,0.2) 100%);
+            min-height: 100vh;
+        }
+    
+        .btn-outline-light {
+            border-color: #fff;
+            color: #fff;
+        }
+        
+        .btn-light {
+            background-color: #fff;
+            color: #000;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero-text {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        
+        .upload-container {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .upload-btn {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-btn:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-2px);
+        }
+        
+        .file-info {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+        }
+        
+        .privacy-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .input-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .input-section > div {
+            flex: 1;
+        }
+        
+        .select-role {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            padding: 0.75rem;
+            width: 100%;
+        }
+        
+        .job-description {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            padding: 0.75rem;
+            width: 100%;
+            resize: none;
+            height: 150px;
+        }
+        
+        .calculate-btn {
+            background-color: white;
+            color: black;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            margin: 1rem auto;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        .calculate-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .wavy-bg {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 40%;
+            background: url('wave-bg.png') no-repeat;
+            background-size: cover;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .file-uploaded {
+            color: #4CAF50;
+            margin-top: 0.5rem;
+        }
+
+        /* Loader styles */
+        .loader {
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 5px solid #0d6efd;
+            width: 30px;
+            height: 30px;
+            animation: spin 2s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+
+        /* Results styling */
+        #analysisResults {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .result-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0d6efd;
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .improve-banner {
+            background-color: rgba(13, 110, 253, 0.2);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Improved analysis output styling */
+        .pre-results {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 5px;
+            color: rgba(255, 255, 255, 0.9);
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .pre-results p {
+            margin: 8px 0;
+        }
+
+        .pre-results strong {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .score-highlight {
+            font-size: 1.2rem;
+            color: #4CAF50;
+            font-weight: 700;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .analysis-section {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .analysis-section:last-child {
+            border-bottom: none;
+        }
+        .main-score {
+            text-align: center;
+            font-size: 4rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+        
+        /* Style for the job description display */
+        .job-desc-display {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 3px solid #0d6efd;
+        }
+        
+        /* List styling */
+        .analysis-list {
+            padding-left: 20px;
+        }
+        
+        .analysis-list li {
+            margin-bottom: 5px;
+        }
+        
+        /* Section title styling */
+        .section-title {
+            color: #0d6efd;
+            font-weight: 600;
+            margin: 15px 0 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        /* Breakdown table styling */
+        .breakdown-table {
+            width: 100%;
+            margin: 10px 0;
+            border-collapse: collapse;
+        }
+        
+        .breakdown-table th, .breakdown-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .breakdown-table th {
+            color: #0d6efd;
+        }
+
+        @media (max-width: 768px) {
+            .input-section {
+                flex-direction: column;
+            }
+        }
+        .resume-section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .resume-section:last-child {
+            border-bottom: none;
+        }
+        
+        .resume-section h3.section-title {
+            color: #0d6efd;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .resume-section h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin: 15px 0 5px 0;
+        }
+        
+        .job-entry, .project-entry {
+            margin-bottom: 15px;
+        }
+        
+        .job-meta {
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .resume-section ul {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+        
+        .resume-section ul li {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        
+        .pre-results {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="hero-text">
+            <h1>Get your resume score now!</h1>
+        </div>
+        
+        <!-- Upload Section -->
+        <div class="upload-container">
+            <div class="upload-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.5 7.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5z"/>
+                </svg>
+            </div>
+            <button class="upload-btn" id="uploadResumeBtn">Upload your resume</button>
+            <input type="file" id="resumeFile" accept=".pdf,.docx" class="hidden">
+            <div id="uploadedFileInfo" class="hidden file-uploaded"></div>
+            
+            <div class="privacy-note">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                </svg>
+                <span>Privacy guaranteed</span>
+            </div>
+            
+            <div class="file-info">
+                Drop your resume here or choose a file.<br>
+                PDF & DOC only. Max 2MB file size.
+            </div>
+        </div>
+        
+        <!-- Job Selection & Description -->
+        <div class="input-section">
+            <div>
+                <label for="roleSelect" class="mb-2 d-block">Select a role</label>
+                <select id="roleSelect" class="select-role">
+                    <option value="">Loading roles...</option>
+                </select>
+            </div>
+            <div>
+                <label for="jobDescription" class="mb-2 d-block">Job Description</label>
+                <textarea id="jobDescription" class="job-description" placeholder="Paste job description here..."></textarea>
+            </div>
+        </div>
+        
+        <!-- Calculate Button -->
+        <button id="calculateBtn" class="calculate-btn">Calculate Resume Score</button>
+        <div class="loader hidden" id="analysisLoader"></div>
+        
+        <!-- Results Section (initially hidden) -->
+        <div id="analysisResults" class="hidden">
+            <div class="improve-banner" id="improveBanner">
+                <span>Want your resume to score higher? Let AI optimize it for you!</span>
+                <button id="improveResumeBtn" class="btn btn-success">Improve Now</button>
+            </div>
+            
+            <h3 class="mb-4">Resume Analysis Results</h3>
+            
+            <div class="result-section">
+                <div class="result-title">Analysis Result</div>
+                <div id="analysisOutput" class="pre-results"></div>
+            </div>
+            
+            <div id="improvedResumeSection" class="result-section hidden">
+                <div class="result-title">Improved Resume</div>
+                <div id="improvedOutput" class="pre-results"></div>
+                <button id="copyImproved" class="btn btn-secondary mt-2">Copy to Clipboard</button>
+                <button id="backToAnalysis" class="btn btn-link mt-2">Back to Analysis</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="wavy-bg"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // API Base URL - change this to match your backend
+        const API_BASE_URL = 'https://ats.data.aribadevops.site';
+        
+        // Global variables to store analysis IDs
+        let currentAnalysisId = null;
+        
+        // DOM Elements
+        const uploadBtn = document.getElementById('uploadResumeBtn');
+        const fileInput = document.getElementById('resumeFile');
+        const uploadedFileInfo = document.getElementById('uploadedFileInfo');
+        const roleSelect = document.getElementById('roleSelect');
+        const jobDescription = document.getElementById('jobDescription');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const analysisLoader = document.getElementById('analysisLoader');
+        const analysisResults = document.getElementById('analysisResults');
+        const analysisOutput = document.getElementById('analysisOutput');
+        const improveResumeBtn = document.getElementById('improveResumeBtn');
+        const improvedResumeSection = document.getElementById('improvedResumeSection');
+        const improvedOutput = document.getElementById('improvedOutput');
+        const copyImprovedBtn = document.getElementById('copyImproved');
+        const backToAnalysisBtn = document.getElementById('backToAnalysis');
+        
+        // Load job roles on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/roles`);
+                const data = await response.json();
+                
+                roleSelect.innerHTML = '';
+                
+                // Add a default empty option
+                const defaultOption = document.createElement('option');
+                defaultOption.value = "";
+                defaultOption.textContent = "Select a role...";
+                roleSelect.appendChild(defaultOption);
+                
+                // Add roles from API
+                data.roles.forEach(role => {
+                    const option = document.createElement('option');
+                    option.value = role.id;
+                    option.textContent = role.title;
+                    roleSelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading job roles:', error);
+                roleSelect.innerHTML = '<option value="">Error loading roles</option>';
+            }
+        });
+        
+        // Event Listeners
+        uploadBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                uploadedFileInfo.textContent = `Uploaded: ${e.target.files[0].name}`;
+                uploadedFileInfo.classList.remove('hidden');
+            }
+        });
+        
+        // Updated calculateBtn event handler with revised API decision logic
+        calculateBtn.addEventListener('click', async () => {
+            if (!fileInput.files.length) {
+                alert('Please upload a resume file.');
+                return;
+            }
+            
+            // Show loader, hide results
+            analysisLoader.classList.remove('hidden');
+            analysisResults.classList.add('hidden');
+            improvedResumeSection.classList.add('hidden');
+            
+            const resumeFile = fileInput.files[0];
+            const selectedRoleId = roleSelect.value;
+            const jdText = jobDescription.value;
+            
+            const formData = new FormData();
+            formData.append('resume', resumeFile);
+            
+            let endpoint = '';
+            
+            // Determine which analysis endpoint to use
+            if (jdText && jdText.trim() !== '') {
+                // Use JD-based analysis when job description is provided
+                endpoint = `${API_BASE_URL}/analyze/with-jd`;
+                formData.append('job_description', jdText);
+            } else if (selectedRoleId && selectedRoleId !== '') {
+                // Use role-based analysis when role is selected and no job description
+                endpoint = `${API_BASE_URL}/analyze/with-role`;
+                formData.append('role_id', selectedRoleId);
+            } else {
+                // Use general analysis when neither role nor job description is provided
+                endpoint = `${API_BASE_URL}/analyze/general`;
+            }
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentAnalysisId = data.analysis_id;
+                    
+                    displayFormattedAnalysis(data);
+                    
+                    analysisResults.classList.remove('hidden');
+                } else {
+                    alert(`Error: ${data.detail || data.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            } finally {
+                analysisLoader.classList.add('hidden');
+            }
+        });
+        
+        function displayFormattedAnalysis(data) {
+            // Clear previous content
+            analysisOutput.innerHTML = '';
+            
+            let analysisData = null;
+            let jobDesc = null;
+            
+            if (data.analysis && Array.isArray(data.analysis)) {
+                if (typeof data.analysis[0] === 'object') {
+                    analysisData = data.analysis[0];
+                    
+                    // Check if there's a job description in the second element
+                    if (data.analysis.length > 1 && typeof data.analysis[1] === 'string') {
+                        jobDesc = data.analysis[1];
+                    }
+                }
+            } else if (typeof data.analysis === 'object') {
+                // Direct object response format
+                analysisData = data.analysis;
+                
+                if (data.job_description) {
+                    jobDesc = data.job_description;
+                }
+            }
+            
+            if (analysisData) {
+                const analysisContainer = document.createElement('div');
+                
+                if (analysisData.ATS_Score !== undefined) {
+                    const scoreDiv = document.createElement('div');
+                    scoreDiv.className = 'main-score';
+                    scoreDiv.textContent = `${analysisData.ATS_Score}/100`;
+                    
+                    const scoreLabel = document.createElement('p');
+                    scoreLabel.textContent = 'ATS Score';
+                    scoreLabel.style.textAlign = 'center';
+                    scoreLabel.style.marginBottom = '20px';
+                    
+                    analysisContainer.appendChild(scoreDiv);
+                    analysisContainer.appendChild(scoreLabel);
+                }
+                
+                // Display job description if available
+                if (jobDesc) {
+                    const jobDescDiv = document.createElement('div');
+                    jobDescDiv.className = 'job-desc-display';
+                    
+                    const jobDescTitle = document.createElement('div');
+                    jobDescTitle.className = 'section-title';
+                    jobDescTitle.textContent = 'Job Description';
+                    jobDescDiv.appendChild(jobDescTitle);
+                    
+                    const jobDescContent = document.createElement('p');
+                    jobDescContent.textContent = jobDesc;
+                    jobDescDiv.appendChild(jobDescContent);
+                    
+                    analysisContainer.appendChild(jobDescDiv);
+                }
+                
+                // Process Summary section
+                if (analysisData.Summary && Array.isArray(analysisData.Summary)) {
+                    const summarySection = createSection('Summary', analysisData.Summary);
+                    analysisContainer.appendChild(summarySection);
+                }
+                
+                // Process Score Breakdown
+                if (analysisData.Score_Breakdown && typeof analysisData.Score_Breakdown === 'object') {
+                    const breakdownSection = document.createElement('div');
+                    breakdownSection.className = 'analysis-section';
+                    
+                    const breakdownTitle = document.createElement('div');
+                    breakdownTitle.className = 'section-title';
+                    breakdownTitle.textContent = 'Score Breakdown';
+                    breakdownSection.appendChild(breakdownTitle);
+                    
+                    const table = document.createElement('table');
+                    table.className = 'breakdown-table';
+                    
+                    // Create table header
+                    const thead = document.createElement('thead');
+                    const headerRow = document.createElement('tr');
+                    
+                    const categoryHeader = document.createElement('th');
+                    categoryHeader.textContent = 'Category';
+                    headerRow.appendChild(categoryHeader);
+                    
+                    const scoreHeader = document.createElement('th');
+                    scoreHeader.textContent = 'Score';
+                    headerRow.appendChild(scoreHeader);
+                    
+                    thead.appendChild(headerRow);
+                    table.appendChild(thead);
+                    
+                    // Create table body
+                    const tbody = document.createElement('tbody');
+                    
+                    for (const [category, score] of Object.entries(analysisData.Score_Breakdown)) {
+                        const row = document.createElement('tr');
+                        
+                        const categoryCell = document.createElement('td');
+                        categoryCell.textContent = category;
+                        row.appendChild(categoryCell);
+                        
+                        const scoreCell = document.createElement('td');
+                        scoreCell.textContent = score + '/100';
+                        row.appendChild(scoreCell);
+                        
+                        tbody.appendChild(row);
+                    }
+                    
+                    table.appendChild(tbody);
+                    breakdownSection.appendChild(table);
+                    analysisContainer.appendChild(breakdownSection);
+                }
+                
+                // Process Missing Keywords
+                if (analysisData.Missing_Keywords && typeof analysisData.Missing_Keywords === 'object') {
+                    const keywordsSection = document.createElement('div');
+                    keywordsSection.className = 'analysis-section';
+                    
+                    const keywordsTitle = document.createElement('div');
+                    keywordsTitle.className = 'section-title';
+                    keywordsTitle.textContent = 'Missing Keywords';
+                    keywordsSection.appendChild(keywordsTitle);
+                    
+                    for (const [category, keywords] of Object.entries(analysisData.Missing_Keywords)) {
+                        const categoryP = document.createElement('p');
+                        categoryP.innerHTML = `<strong>${category}:</strong> ${keywords}`;
+                        keywordsSection.appendChild(categoryP);
+                    }
+                    
+                    analysisContainer.appendChild(keywordsSection);
+                }
+                
+                // Process Suggestions for Improvement
+                if (analysisData.Suggestions_for_Improvement && Array.isArray(analysisData.Suggestions_for_Improvement)) {
+                    const suggestionsSection = createSection('Suggestions for Improvement', analysisData.Suggestions_for_Improvement);
+                    analysisContainer.appendChild(suggestionsSection);
+                }
+                
+                // Process Resume Strengths
+                if (analysisData.Resume_Strength && Array.isArray(analysisData.Resume_Strength)) {
+                    const strengthsSection = createSection('Resume Strengths', analysisData.Resume_Strength);
+                    analysisContainer.appendChild(strengthsSection);
+                }
+                
+                // Process Achievements or Certifications
+                if (analysisData.Achievements_or_Certifications && Array.isArray(analysisData.Achievements_or_Certifications)) {
+                    const achievementsSection = createSection('Achievements & Certifications', analysisData.Achievements_or_Certifications);
+                    analysisContainer.appendChild(achievementsSection);
+                }
+                
+                analysisOutput.appendChild(analysisContainer);
+            } else {
+                // Fallback if the structure is different than expected
+                const fallbackText = document.createElement('p');
+                fallbackText.textContent = 'Could not parse analysis results. Please try again.';
+                analysisOutput.appendChild(fallbackText);
+                
+                console.error('Unexpected analysis data structure:', data);
+            }
+            
+            // Add analysis ID as hidden data attribute
+            analysisOutput.dataset.analysisId = data.analysis_id;
+        }
+        
+        // Helper function to create a section with title and list of items
+        function createSection(title, items) {
+            const section = document.createElement('div');
+            section.className = 'analysis-section';
+            
+            const sectionTitle = document.createElement('div');
+            sectionTitle.className = 'section-title';
+            sectionTitle.textContent = title;
+            section.appendChild(sectionTitle);
+            
+            const list = document.createElement('ul');
+            list.className = 'analysis-list';
+            
+            items.forEach(item => {
+                const listItem = document.createElement('li');
+                listItem.textContent = item;
+                list.appendChild(listItem);
+            });
+            
+            section.appendChild(list);
+            return section;
+        }
+
+// Replace the existing improveResumeBtn event listener with this improved version
+improveResumeBtn.addEventListener('click', async () => {
+    if (!currentAnalysisId) {
+        alert('No analysis found. Please analyze your resume first.');
+        return;
+    }
+    
+    analysisLoader.classList.remove('hidden');
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/direct-improve/${currentAnalysisId}`);
+        const responseText = await response.text(); // Get raw text first
+        
+        // Try to parse JSON, but don't fail if it's not valid JSON
+        let data;
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            console.log('Response is not valid JSON, using raw text');
+            // Just use the raw text in this case
+            data = { improved_resume: responseText };
+        }
+        
+        // Format the resume as structured HTML instead of raw JSON
+        if (typeof data.improved_resume === 'object') {
+            // Convert JSON object to formatted HTML structure
+            improvedOutput.innerHTML = formatResumeAsHTML(data.improved_resume);
+        }
+        else if (typeof data.improved_resume === 'string') {
+            // Try to parse the string as JSON, otherwise display as is
+            try {
+                const resumeObj = JSON.parse(data.improved_resume);
+                improvedOutput.innerHTML = formatResumeAsHTML(resumeObj);
+            } catch (e) {
+                // It's a plain string, not JSON
+                improvedOutput.innerHTML = `<div class="resume-content">${data.improved_resume}</div>`;
+            }
+        }
+        else {
+            // Fallback
+            improvedOutput.innerHTML = '<p>Unable to display improved resume.</p>';
+        }
+        
+        improvedResumeSection.classList.remove('hidden');
+    } catch (error) {
+        console.error('Fetch error:', error);
+        alert('An error occurred while improving the resume.');
+        improvedOutput.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+        improvedResumeSection.classList.remove('hidden');
+    } finally {
+        analysisLoader.classList.add('hidden');
+    }
+});
+
+// This function formats the resume JSON into a readable HTML structure
+function formatResumeAsHTML(resumeData) {
+    let html = '<div class="formatted-resume">';
+    
+    // Contact Information Section
+    if (resumeData.contact_information) {
+        html += '<div class="resume-section">';
+        html += '<h3 class="section-title">Contact Information</h3>';
+        
+        const contact = resumeData.contact_information;
+        if (contact.name) html += `<h4>${contact.name}</h4>`;
+        
+        html += '<div class="contact-details">';
+        if (contact.phone) html += `<p><strong>Phone:</strong> ${contact.phone}</p>`;
+        if (contact.email) html += `<p><strong>Email:</strong> ${contact.email}</p>`;
+        if (contact.linkedin) html += `<p><strong>LinkedIn:</strong> ${contact.linkedin}</p>`;
+        if (contact.location) html += `<p><strong>Location:</strong> ${contact.location}</p>`;
+        html += '</div>';
+        
+        html += '</div>'; // End resume-section
+    }
+    
+    // Professional Summary
+    if (resumeData.professional_summary) {
+        html += '<div class="resume-section">';
+        html += '<h3 class="section-title">Professional Summary</h3>';
+        html += `<p>${resumeData.professional_summary}</p>`;
+        html += '</div>';
+    }
+    
+    // Skills Section
+    if (resumeData.skills && resumeData.skills.length > 0) {
+        html += '<div class="resume-section">';
+        html += '<h3 class="section-title">Skills</h3>';
+        
+        resumeData.skills.forEach(skillCategory => {
+            if (skillCategory.category) {
+                html += `<h4>${skillCategory.category}</h4>`;
+            }
+            
+            if (skillCategory.items && skillCategory.items.length > 0) {
+                html += '<ul>';
+                skillCategory.items.forEach(skill => {
+                    html += `<li>${skill}</li>`;
+                });
+                html += '</ul>';
+            }
+        });
+        
+        html += '</div>'; // End resume-section
+    }
+    
+    // Experience Section
+    if (resumeData.experience && resumeData.experience.length > 0) {
+        html += '<div class="resume-section">';
+        html += '<h3 class="section-title">Professional Experience</h3>';
+        
+        resumeData.experience.forEach(job => {
+            html += '<div class="job-entry">';
+            
+            if (job.title && job.company) {
+                html += `<h4>${job.title} at ${job.company}</h4>`;
+            } else if (job.title) {
+                html += `<h4>${job.title}</h4>`;
+            } else if (job.company) {
+                html += `<h4>${job.company}</h4>`;
+            }
+            
+            if (job.duration || job.location) {
+                html += '<div class="job-meta">';
+                if (job.duration) html += job.duration;
+                if (job.duration && job.location) html += ' | ';
+                if (job.location) html += job.location;
+                html += '</div>';
+            }
+            
+            if (job.responsibilities && job.responsibilities.length > 0) {
+                html += '<ul>';
+                job.responsibilities.forEach(resp => {
+                    html += `<li>${resp}</li>`;
+                });
+                html += '</ul>';
+            }
+            
+            html += '</div>'; // End job-entry
+        });
+        
+        html += '</div>'; // End resume-section
+    }
+    
+    // Education Section
+    if (resumeData.education && resumeData.education.length > 0) {
+        html += '<div class="resume-section">';
+        html += '<h3 class="section-title">Education</h3>';
+        
+        resumeData.education.forEach(edu => {
+            html += '<div class="education-entry">';
+            
+            if (edu.degree) {
+                html += `<h4>${edu.degree}</h4>`;
+            }
+            
+            if (edu.institution) {
+                html += `<div><strong>${edu.institution}</strong>`;
+                if (edu.year) html += ` (${edu.year})`;
+                html += '</div>';
+            }
+            
+            if (edu.description) {
+                html += `<p>${edu.description}</p>`;
+            }
+            
+            html += '</div>'; // End education-entry
+        });
+        
+        html += '</div>'; // End resume-section
+    }
+    
+    // Projects Section
+    if (resumeData.projects && resumeData.projects.length > 0) {
+        html += '<div class="resume-section">';
+        html += '<h3 class="section-title">Projects</h3>';
+        
+        resumeData.projects.forEach(project => {
+            html += '<div class="project-entry">';
+            
+            if (project.name) {
+                html += `<h4>${project.name}</h4>`;
+            }
+            
+            if (project.description) {
+                html += `<p>${project.description}</p>`;
+            }
+            
+            if (project.technologies && project.technologies.length > 0) {
+                html += '<p><strong>Technologies:</strong> ';
+                html += project.technologies.join(', ');
+                html += '</p>';
+            }
+            
+            html += '</div>'; // End project-entry
+        });
+        
+        html += '</div>'; // End resume-section
+    }
+    
+    // Certifications Section
+    if (resumeData.certifications && resumeData.certifications.length > 0) {
+        html += '<div class="resume-section">';
+        html += '<h3 class="section-title">Certifications</h3>';
+        
+        html += '<ul>';
+        resumeData.certifications.forEach(cert => {
+            if (typeof cert === 'string') {
+                html += `<li>${cert}</li>`;
+            } else if (cert.name) {
+                let certText = cert.name;
+                if (cert.issuer) certText += ` - ${cert.issuer}`;
+                if (cert.date) certText += ` (${cert.date})`;
+                html += `<li>${certText}</li>`;
+            }
+        });
+        html += '</ul>';
+        
+        html += '</div>'; // End resume-section
+    }
+    
+    // Check for any additional sections we might have missed
+    const standardSections = [
+        'contact_information', 'professional_summary', 'skills', 
+        'experience', 'education', 'projects', 'certifications'
+    ];
+    
+    for (const [key, value] of Object.entries(resumeData)) {
+        if (!standardSections.includes(key) && value) {
+            html += '<div class="resume-section">';
+            // Convert snake_case or camelCase to Title Case
+            const sectionTitle = key
+                .replace(/_/g, ' ')
+                .replace(/([A-Z])/g, ' $1')
+                .replace(/^./, str => str.toUpperCase());
+                
+            html += `<h3 class="section-title">${sectionTitle}</h3>`;
+            
+            if (Array.isArray(value)) {
+                html += '<ul>';
+                value.forEach(item => {
+                    if (typeof item === 'string') {
+                        html += `<li>${item}</li>`;
+                    } else if (typeof item === 'object') {
+                        html += `<li>${JSON.stringify(item)}</li>`;
+                    }
+                });
+                html += '</ul>';
+            } else if (typeof value === 'string') {
+                html += `<p>${value}</p>`;
+            } else if (typeof value === 'object') {
+                html += `<pre>${JSON.stringify(value, null, 2)}</pre>`;
+            }
+            
+            html += '</div>'; // End resume-section
+        }
+    }
+    
+    html += '</div>';
+    return html;
+}
+
+        // Handle drag and drop functionality
+        const uploadContainer = document.querySelector('.upload-container');
+
+        uploadContainer.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadContainer.style.borderColor = '#0d6efd';
+        });
+
+        uploadContainer.addEventListener('dragleave', () => {
+            uploadContainer.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+        });
+
+        uploadContainer.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadContainer.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            
+            if (e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                
+                // Check if file is PDF or DOC
+                if (file.type === 'application/pdf' || file.type === 'application/msword' || file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+                    fileInput.files = e.dataTransfer.files;
+                    uploadedFileInfo.textContent = `Uploaded: ${file.name}`;
+                    uploadedFileInfo.classList.remove('hidden');
+                } else {
+                    alert('Please upload a PDF or DOC file only.');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
