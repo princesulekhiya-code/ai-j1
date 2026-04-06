@@ -2,7 +2,7 @@ import json
 import os
 import google.generativeai as genai
 import json
-genai.configure(api_key="AIzaSyAFbEH0qaMGKBpPwSAVjSKbcY_t5owkjnk")
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", ""))
 
 def get_ats_analysis(input_prompt):
     try:

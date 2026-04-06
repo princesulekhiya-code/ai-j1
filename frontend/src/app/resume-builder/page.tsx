@@ -250,19 +250,19 @@ export default function ResumeBuilderPage() {
       <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
 
         {/* Templates Carousel */}
-        <div style={{ borderBottom: "1px solid #1e1e22", padding: "14px 24px", backgroundColor: "#0a0a0c" }}>
+        <div style={{ borderBottom: "1px solid hsl(var(--border))", padding: "14px 24px", backgroundColor: "hsl(var(--background))" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "white" }}>Visual Templates</span>
-              <span style={{ fontSize: 10, fontWeight: 600, color: "#14b8a6", backgroundColor: "rgba(20,184,166,0.1)", padding: "3px 10px", borderRadius: 10 }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "hsl(var(--foreground))" }}>Visual Templates</span>
+              <span style={{ fontSize: 10, fontWeight: 600, color: "hsl(var(--primary))", backgroundColor: "hsl(var(--primary) / 0.1)", padding: "3px 10px", borderRadius: 10 }}>
                 {templates.length} Designs
               </span>
             </div>
             <div style={{ display: "flex", gap: 6 }}>
-              <button onClick={() => setTemplateScroll(Math.max(0, templateScroll - 1))} style={{ width: 26, height: 26, borderRadius: 6, border: "1px solid #27272a", backgroundColor: "#18181b", color: "#71717a", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <button onClick={() => setTemplateScroll(Math.max(0, templateScroll - 1))} style={{ width: 26, height: 26, borderRadius: 6, border: "1px solid hsl(var(--border))", backgroundColor: "hsl(var(--secondary))", color: "hsl(var(--muted-foreground))", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <ChevronLeft style={{ width: 13, height: 13 }} />
               </button>
-              <button onClick={() => setTemplateScroll(Math.min(templates.length - visibleCount, templateScroll + 1))} style={{ width: 26, height: 26, borderRadius: 6, border: "1px solid #27272a", backgroundColor: "#18181b", color: "#71717a", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <button onClick={() => setTemplateScroll(Math.min(templates.length - visibleCount, templateScroll + 1))} style={{ width: 26, height: 26, borderRadius: 6, border: "1px solid hsl(var(--border))", backgroundColor: "hsl(var(--secondary))", color: "hsl(var(--muted-foreground))", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <ChevronRight style={{ width: 13, height: 13 }} />
               </button>
             </div>
@@ -274,27 +274,27 @@ export default function ResumeBuilderPage() {
                 <div key={i} onClick={() => setSelectedTplIdx(i)} style={{
                   width: 100, height: 65, borderRadius: 6, cursor: "pointer", flexShrink: 0,
                   backgroundColor: tpl.bg, position: "relative", overflow: "hidden",
-                  border: selectedTplIdx === i ? "2px solid #14b8a6" : "1px solid #27272a",
+                  border: selectedTplIdx === i ? "2px solid hsl(var(--primary))" : "1px solid hsl(var(--border))",
                   transform: `translateX(-${templateScroll * 110}px)`, transition: "transform 0.3s",
                 }}>
                   {tpl.layout === "sidebar-dark" ? (
                     <div style={{ display: "flex", height: "100%" }}>
                       <div style={{ width: "35%", backgroundColor: tpl.sidebarBg || tpl.accent }} />
                       <div style={{ flex: 1, padding: 4 }}>
-                        {[1, 2, 3].map((j) => <div key={j} style={{ height: 2, width: `${30 + j * 12}%`, backgroundColor: isDark ? "#555" : "#ccc", borderRadius: 1, marginBottom: 3 }} />)}
+                        {[1, 2, 3].map((j) => <div key={j} style={{ height: 2, width: `${30 + j * 12}%`, backgroundColor: isDark ? "hsl(var(--muted-foreground))" : "hsl(var(--border))", borderRadius: 1, marginBottom: 3 }} />)}
                       </div>
                     </div>
                   ) : tpl.layout === "modern-teal" ? (
                     <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
                       <div style={{ height: "22%", backgroundColor: tpl.accent }} />
                       <div style={{ flex: 1, padding: 4 }}>
-                        {[1, 2, 3].map((j) => <div key={j} style={{ height: 2, width: `${30 + j * 12}%`, backgroundColor: isDark ? "#555" : "#ccc", borderRadius: 1, marginBottom: 2 }} />)}
+                        {[1, 2, 3].map((j) => <div key={j} style={{ height: 2, width: `${30 + j * 12}%`, backgroundColor: isDark ? "hsl(var(--muted-foreground))" : "hsl(var(--border))", borderRadius: 1, marginBottom: 2 }} />)}
                       </div>
                     </div>
                   ) : tpl.layout === "two-col-accent" ? (
                     <div style={{ display: "flex", height: "100%", padding: 4, gap: 4 }}>
                       <div style={{ flex: 1.8 }}>
-                        {[1, 2].map((j) => <div key={j} style={{ height: 2, width: `${40 + j * 10}%`, backgroundColor: isDark ? "#555" : "#ccc", borderRadius: 1, marginBottom: 3 }} />)}
+                        {[1, 2].map((j) => <div key={j} style={{ height: 2, width: `${40 + j * 10}%`, backgroundColor: isDark ? "hsl(var(--muted-foreground))" : "hsl(var(--border))", borderRadius: 1, marginBottom: 3 }} />)}
                       </div>
                       <div style={{ width: "32%", display: "flex", flexWrap: "wrap", gap: 2, alignContent: "flex-start" }}>
                         {[1, 2, 3, 4].map((j) => <div key={j} style={{ height: 6, width: 18, backgroundColor: tpl.accent + "55", borderRadius: 2 }} />)}
@@ -304,12 +304,12 @@ export default function ResumeBuilderPage() {
                     <>
                       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, backgroundColor: tpl.accent }} />
                       <div style={{ padding: 5 }}>
-                        {[1, 2, 3].map((j) => <div key={j} style={{ height: 2, width: `${30 + j * 12}%`, backgroundColor: isDark ? "#555" : "#ccc", borderRadius: 1, marginBottom: 3 }} />)}
+                        {[1, 2, 3].map((j) => <div key={j} style={{ height: 2, width: `${30 + j * 12}%`, backgroundColor: isDark ? "hsl(var(--muted-foreground))" : "hsl(var(--border))", borderRadius: 1, marginBottom: 3 }} />)}
                       </div>
                     </>
                   )}
                   {selectedTplIdx === i && (
-                    <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "2px 4px", backgroundColor: "rgba(0,0,0,0.8)", fontSize: 7, color: "white", fontWeight: 600, textAlign: "center" }}>
+                    <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "2px 4px", backgroundColor: "hsl(var(--background) / 0.85)", fontSize: 7, color: "hsl(var(--foreground))", fontWeight: 600, textAlign: "center" }}>
                       {tpl.name}
                     </div>
                   )}
@@ -323,16 +323,16 @@ export default function ResumeBuilderPage() {
         <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
 
           {/* Left - Editor */}
-          <div style={{ width: 380, borderRight: "1px solid #1e1e22", overflowY: "auto", padding: 20 }}>
+          <div style={{ width: 380, borderRight: "1px solid hsl(var(--border))", overflowY: "auto", padding: 20 }}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 18 }}>
               <div>
-                <h3 style={{ fontSize: 15, fontWeight: 700, color: "white", marginBottom: 3 }}>Editor Workspace</h3>
-                <p style={{ fontSize: 10, color: "#52525b" }}>Customize sections and content</p>
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "hsl(var(--foreground))", marginBottom: 3 }}>Editor Workspace</h3>
+                <p style={{ fontSize: 10, color: "hsl(var(--muted-foreground))" }}>Customize sections and content</p>
               </div>
-              <span style={{ fontSize: 9, color: "#14b8a6", backgroundColor: "rgba(20,184,166,0.1)", padding: "3px 8px", borderRadius: 4, height: "fit-content" }}>Autosave</span>
+              <span style={{ fontSize: 9, color: "hsl(var(--primary))", backgroundColor: "hsl(var(--primary) / 0.1)", padding: "3px 8px", borderRadius: 4, height: "fit-content" }}>Autosave</span>
             </div>
 
-            <EditorSection icon={<UserIcon style={{ width: 14, height: 14, color: "#a855f7" }} />} title="Personal Information">
+            <EditorSection icon={<UserIcon style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} />} title="Personal Information">
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
                 <EditorInput label="Full Name" value={contact.name} onChange={(v) => setContact({ ...contact, name: v })} />
                 <EditorInput label="Job Title" value={contact.title} onChange={(v) => setContact({ ...contact, title: v })} />
@@ -341,7 +341,7 @@ export default function ResumeBuilderPage() {
               <EditorTextArea label="Bio / Summary" value={contact.summary} onChange={(v) => setContact({ ...contact, summary: v })} />
             </EditorSection>
 
-            <EditorSection icon={<Briefcase style={{ width: 14, height: 14, color: "#a855f7" }} />} title="Work Experience">
+            <EditorSection icon={<Briefcase style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} />} title="Work Experience">
               {experience.map((exp, i) => (
                 <div key={i} style={{ marginBottom: 12 }}>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
@@ -351,32 +351,32 @@ export default function ResumeBuilderPage() {
                   <EditorInput label="Period" value={exp.period} onChange={(v) => updateExp(i, "period", v)} />
                   <div style={{ marginTop: 6 }}>
                     {exp.bullets.map((b, j) => (
-                      <p key={j} style={{ fontSize: 11, color: "#a1a1aa", lineHeight: 1.5, paddingLeft: 8, marginBottom: 4 }}>• {b}</p>
+                      <p key={j} style={{ fontSize: 11, color: "hsl(var(--muted-foreground))", lineHeight: 1.5, paddingLeft: 8, marginBottom: 4 }}>• {b}</p>
                     ))}
                   </div>
                 </div>
               ))}
               <button onClick={addExperience} style={{
-                width: "100%", padding: "9px", borderRadius: 8, backgroundColor: "#18181b",
-                border: "1px solid #27272a", color: "white", fontSize: 11, cursor: "pointer",
+                width: "100%", padding: "9px", borderRadius: 8, backgroundColor: "hsl(var(--secondary))",
+                border: "1px solid hsl(var(--border))", color: "hsl(var(--foreground))", fontSize: 11, cursor: "pointer",
                 display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
               }}>
                 <Plus style={{ width: 11, height: 11 }} /> Add Experience
               </button>
             </EditorSection>
 
-            <EditorSection icon={<Wrench style={{ width: 14, height: 14, color: "#a855f7" }} />} title="Technical Skills">
+            <EditorSection icon={<Wrench style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} />} title="Technical Skills">
               <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
                 {skills.map((group, gi) =>
                   group.items.map((skill, si) => (
                     <span key={`${gi}-${si}`} style={{
                       display: "inline-flex", alignItems: "center", gap: 5,
                       padding: "4px 9px", borderRadius: 5,
-                      backgroundColor: "#18181b", border: "1px solid #27272a",
-                      fontSize: 10, color: "white",
+                      backgroundColor: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))",
+                      fontSize: 10, color: "hsl(var(--foreground))",
                     }}>
                       {skill}
-                      <button onClick={() => removeSkill(gi, si)} style={{ background: "none", border: "none", color: "#52525b", cursor: "pointer", padding: 0, display: "flex" }}>
+                      <button onClick={() => removeSkill(gi, si)} style={{ background: "none", border: "none", color: "hsl(var(--muted-foreground))", cursor: "pointer", padding: 0, display: "flex" }}>
                         <X style={{ width: 9, height: 9 }} />
                       </button>
                     </span>
@@ -385,7 +385,7 @@ export default function ResumeBuilderPage() {
               </div>
             </EditorSection>
 
-            <EditorSection icon={<GraduationCap style={{ width: 14, height: 14, color: "#a855f7" }} />} title="Education">
+            <EditorSection icon={<GraduationCap style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} />} title="Education">
               {education.map((edu, i) => (
                 <div key={i} style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 8 }}>
                   <EditorInput label="Degree" value={edu.degree} onChange={(v) => setEducation(education.map((e, ei) => ei === i ? { ...e, degree: v } : e))} />
@@ -395,19 +395,19 @@ export default function ResumeBuilderPage() {
             </EditorSection>
 
             {projects.length > 0 && (
-              <EditorSection icon={<Sparkles style={{ width: 14, height: 14, color: "#a855f7" }} />} title="Projects">
+              <EditorSection icon={<Sparkles style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} />} title="Projects">
                 {projects.map((proj, i) => (
                   <div key={i} style={{ marginBottom: 10 }}>
                     <EditorInput label="Project Title" value={proj.title} onChange={(v) => setProjects(projects.map((p, pi) => pi === i ? { ...p, title: v } : p))} />
                     {proj.technologies && proj.technologies.length > 0 && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 4 }}>
                         {proj.technologies.map((t, ti) => (
-                          <span key={ti} style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, backgroundColor: "#18181b", border: "1px solid #27272a", color: "#a1a1aa" }}>{t}</span>
+                          <span key={ti} style={{ fontSize: 9, padding: "2px 6px", borderRadius: 4, backgroundColor: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))", color: "hsl(var(--muted-foreground))" }}>{t}</span>
                         ))}
                       </div>
                     )}
                     {proj.bullets.map((b, j) => (
-                      <p key={j} style={{ fontSize: 11, color: "#a1a1aa", lineHeight: 1.5, paddingLeft: 8, marginTop: 3 }}>• {b}</p>
+                      <p key={j} style={{ fontSize: 11, color: "hsl(var(--muted-foreground))", lineHeight: 1.5, paddingLeft: 8, marginTop: 3 }}>• {b}</p>
                     ))}
                   </div>
                 ))}
@@ -415,12 +415,12 @@ export default function ResumeBuilderPage() {
             )}
 
             {certifications.length > 0 && (
-              <EditorSection icon={<GraduationCap style={{ width: 14, height: 14, color: "#a855f7" }} />} title="Certifications">
+              <EditorSection icon={<GraduationCap style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} />} title="Certifications">
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   {certifications.map((cert, i) => (
                     <div key={i} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <span style={{ fontSize: 11, color: "#a1a1aa", flex: 1 }}>• {cert}</span>
-                      <button onClick={() => setCertifications(certifications.filter((_, ci) => ci !== i))} style={{ background: "none", border: "none", color: "#52525b", cursor: "pointer", padding: 0, display: "flex" }}>
+                      <span style={{ fontSize: 11, color: "hsl(var(--muted-foreground))", flex: 1 }}>• {cert}</span>
+                      <button onClick={() => setCertifications(certifications.filter((_, ci) => ci !== i))} style={{ background: "none", border: "none", color: "hsl(var(--muted-foreground))", cursor: "pointer", padding: 0, display: "flex" }}>
                         <X style={{ width: 9, height: 9 }} />
                       </button>
                     </div>
@@ -430,12 +430,12 @@ export default function ResumeBuilderPage() {
             )}
 
             {achievements.length > 0 && (
-              <EditorSection icon={<Sparkles style={{ width: 14, height: 14, color: "#a855f7" }} />} title="Achievements & Awards">
+              <EditorSection icon={<Sparkles style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} />} title="Achievements & Awards">
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   {achievements.map((ach, i) => (
-                    <div key={i} style={{ fontSize: 11, color: "#a1a1aa" }}>
-                      <span style={{ fontWeight: 600, color: "white" }}>{ach.title}</span>
-                      {ach.institution && <span style={{ color: "#52525b" }}> — {ach.institution}</span>}
+                    <div key={i} style={{ fontSize: 11, color: "hsl(var(--muted-foreground))" }}>
+                      <span style={{ fontWeight: 600, color: "hsl(var(--foreground))" }}>{ach.title}</span>
+                      {ach.institution && <span style={{ color: "hsl(var(--muted-foreground))" }}> — {ach.institution}</span>}
                     </div>
                   ))}
                 </div>
@@ -443,12 +443,12 @@ export default function ResumeBuilderPage() {
             )}
 
             {languages.length > 0 && (
-              <EditorSection icon={<Sparkles style={{ width: 14, height: 14, color: "#a855f7" }} />} title="Languages">
+              <EditorSection icon={<Sparkles style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} />} title="Languages">
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {languages.map((lang, i) => (
                     <span key={i} style={{
-                      padding: "4px 10px", borderRadius: 5, fontSize: 10, color: "white",
-                      backgroundColor: "#18181b", border: "1px solid #27272a",
+                      padding: "4px 10px", borderRadius: 5, fontSize: 10, color: "hsl(var(--foreground))",
+                      backgroundColor: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))",
                     }}>
                       {lang.name}{lang.level ? ` (${lang.level})` : ""}
                     </span>
@@ -459,18 +459,18 @@ export default function ResumeBuilderPage() {
           </div>
 
           {/* Right - Preview */}
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", backgroundColor: "#0c0c10" }}>
-            <div style={{ display: "flex", justifyContent: "flex-end", padding: "10px 20px", gap: 8, borderBottom: "1px solid #1e1e22" }}>
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", backgroundColor: "hsl(var(--card))" }}>
+            <div style={{ display: "flex", justifyContent: "flex-end", padding: "10px 20px", gap: 8, borderBottom: "1px solid hsl(var(--border))" }}>
               <button
                 onClick={() => setShowPreview(true)}
-                style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 14px", borderRadius: 18, fontSize: 11, fontWeight: 500, backgroundColor: "#18181b", border: "1px solid #27272a", color: "white", cursor: "pointer" }}
+                style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 14px", borderRadius: 18, fontSize: 11, fontWeight: 500, backgroundColor: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))", color: "hsl(var(--foreground))", cursor: "pointer" }}
               >
                 <Eye style={{ width: 12, height: 12 }} /> Preview
               </button>
               <button
                 onClick={handleDownloadPDF}
                 disabled={downloading}
-                style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 14px", borderRadius: 18, fontSize: 11, fontWeight: 500, backgroundColor: downloading ? "#27272a" : "#18181b", border: "1px solid #27272a", color: "white", cursor: downloading ? "wait" : "pointer", opacity: downloading ? 0.7 : 1 }}
+                style={{ display: "flex", alignItems: "center", gap: 5, padding: "6px 14px", borderRadius: 18, fontSize: 11, fontWeight: 500, backgroundColor: downloading ? "hsl(var(--border))" : "hsl(var(--secondary))", border: "1px solid hsl(var(--border))", color: "hsl(var(--foreground))", cursor: downloading ? "wait" : "pointer", opacity: downloading ? 0.7 : 1 }}
               >
                 {downloading ? <Loader2 style={{ width: 12, height: 12, animation: "spin 1s linear infinite" }} /> : <Download style={{ width: 12, height: 12 }} />}
                 {downloading ? "Generating..." : "Export PDF"}
@@ -479,7 +479,7 @@ export default function ResumeBuilderPage() {
 
             <div style={{ flex: 1, display: "flex", justifyContent: "center", alignItems: "flex-start", padding: "24px 12px", overflowY: "auto", overflowX: "hidden" }}>
               <div style={{ transform: "scale(0.58)", transformOrigin: "top center", marginBottom: -400 }}>
-                <div ref={printRef} id="resume-print-area" style={{ borderRadius: 4, boxShadow: "0 8px 40px rgba(0,0,0,0.3)", overflow: "visible" }}>
+                <div ref={printRef} id="resume-print-area" style={{ borderRadius: 4, boxShadow: "0 8px 40px hsl(var(--background) / 0.45)", overflow: "visible" }}>
                   <ResumePreview
                     contact={contact}
                     experience={experience}
@@ -496,18 +496,18 @@ export default function ResumeBuilderPage() {
               </div>
             </div>
 
-            <div style={{ borderTop: "1px solid #1e1e22", padding: "12px 24px", display: "flex", justifyContent: "center", gap: 12 }}>
+            <div style={{ borderTop: "1px solid hsl(var(--border))", padding: "12px 24px", display: "flex", justifyContent: "center", gap: 12 }}>
               <button style={{
                 display: "flex", alignItems: "center", gap: 8, padding: "10px 22px", borderRadius: 22,
-                backgroundColor: "#18181b", border: "1px solid #27272a", color: "white", fontSize: 12, fontWeight: 500, cursor: "pointer",
+                backgroundColor: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))", color: "hsl(var(--foreground))", fontSize: 12, fontWeight: 500, cursor: "pointer",
               }}>
-                <Sparkles style={{ width: 14, height: 14, color: "#14b8a6" }} /> RE-RUN ATS CHECK
+                <Sparkles style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} /> RE-RUN ATS CHECK
               </button>
               <button style={{
                 display: "flex", alignItems: "center", gap: 8, padding: "10px 22px", borderRadius: 22,
-                backgroundColor: "#18181b", border: "1px solid #27272a", color: "white", fontSize: 12, fontWeight: 500, cursor: "pointer",
+                backgroundColor: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))", color: "hsl(var(--foreground))", fontSize: 12, fontWeight: 500, cursor: "pointer",
               }}>
-                <Sparkles style={{ width: 14, height: 14, color: "#14b8a6" }} /> JOB RECOMMENDATION
+                <Sparkles style={{ width: 14, height: 14, color: "hsl(var(--primary))" }} /> JOB RECOMMENDATION
               </button>
             </div>
           </div>
@@ -517,44 +517,44 @@ export default function ResumeBuilderPage() {
         <div
           style={{
             position: "fixed", inset: 0, zIndex: 9999,
-            backgroundColor: "rgba(0,0,0,0.92)",
+            backgroundColor: "hsl(var(--background) / 0.92)",
             display: "flex", flexDirection: "column",
           }}
         >
           <div style={{
             display: "flex", alignItems: "center", justifyContent: "space-between",
-            padding: "12px 24px", borderBottom: "1px solid #27272a",
+            padding: "12px 24px", borderBottom: "1px solid hsl(var(--border))",
           }}>
-            <span style={{ fontSize: 14, fontWeight: 600, color: "white" }}>Resume Preview</span>
+            <span style={{ fontSize: 14, fontWeight: 600, color: "hsl(var(--foreground))" }}>Resume Preview</span>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <button
                 onClick={() => setPreviewZoom((z) => Math.max(0.3, z - 0.1))}
-                style={{ background: "#18181b", border: "1px solid #27272a", borderRadius: 8, padding: "6px 8px", color: "white", cursor: "pointer", display: "flex", alignItems: "center" }}
+                style={{ background: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))", borderRadius: 8, padding: "6px 8px", color: "hsl(var(--foreground))", cursor: "pointer", display: "flex", alignItems: "center" }}
               >
                 <ZoomOut style={{ width: 14, height: 14 }} />
               </button>
-              <span style={{ fontSize: 11, color: "#a1a1aa", minWidth: 40, textAlign: "center" }}>{Math.round(previewZoom * 100)}%</span>
+              <span style={{ fontSize: 11, color: "hsl(var(--muted-foreground))", minWidth: 40, textAlign: "center" }}>{Math.round(previewZoom * 100)}%</span>
               <button
                 onClick={() => setPreviewZoom((z) => Math.min(1.5, z + 0.1))}
-                style={{ background: "#18181b", border: "1px solid #27272a", borderRadius: 8, padding: "6px 8px", color: "white", cursor: "pointer", display: "flex", alignItems: "center" }}
+                style={{ background: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))", borderRadius: 8, padding: "6px 8px", color: "hsl(var(--foreground))", cursor: "pointer", display: "flex", alignItems: "center" }}
               >
                 <ZoomIn style={{ width: 14, height: 14 }} />
               </button>
               <button
                 onClick={() => window.print()}
-                style={{ background: "#18181b", border: "1px solid #27272a", borderRadius: 8, padding: "6px 10px", color: "white", cursor: "pointer", display: "flex", alignItems: "center", gap: 5, fontSize: 11 }}
+                style={{ background: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))", borderRadius: 8, padding: "6px 10px", color: "hsl(var(--foreground))", cursor: "pointer", display: "flex", alignItems: "center", gap: 5, fontSize: 11 }}
               >
                 <Printer style={{ width: 13, height: 13 }} /> Print
               </button>
               <button
                 onClick={() => { setShowPreview(false); setTimeout(() => handleDownloadPDF(), 200); }}
-                style={{ background: "#14b8a6", border: "none", borderRadius: 8, padding: "6px 14px", color: "white", cursor: "pointer", display: "flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 600 }}
+                style={{ background: "hsl(var(--primary))", border: "none", borderRadius: 8, padding: "6px 14px", color: "hsl(var(--primary-foreground))", cursor: "pointer", display: "flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 600 }}
               >
                 <Download style={{ width: 13, height: 13 }} /> Download PDF
               </button>
               <button
                 onClick={() => setShowPreview(false)}
-                style={{ background: "none", border: "1px solid #27272a", borderRadius: 8, padding: "6px 8px", color: "white", cursor: "pointer", display: "flex", alignItems: "center" }}
+                style={{ background: "none", border: "1px solid hsl(var(--border))", borderRadius: 8, padding: "6px 8px", color: "hsl(var(--foreground))", cursor: "pointer", display: "flex", alignItems: "center" }}
               >
                 <X style={{ width: 16, height: 16 }} />
               </button>
@@ -563,7 +563,7 @@ export default function ResumeBuilderPage() {
 
           <div style={{ flex: 1, overflowY: "auto", display: "flex", justifyContent: "center", alignItems: "flex-start", padding: "32px 16px" }}>
             <div style={{ transform: `scale(${previewZoom})`, transformOrigin: "top center" }}>
-              <div style={{ boxShadow: "0 12px 60px rgba(0,0,0,0.5)", borderRadius: 4, overflow: "visible" }}>
+              <div style={{ boxShadow: "0 12px 60px hsl(var(--background) / 0.55)", borderRadius: 4, overflow: "visible" }}>
                 <ResumePreview
                   contact={contact}
                   experience={experience}
@@ -587,15 +587,15 @@ export default function ResumeBuilderPage() {
 
 function EditorSection({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
-    <div style={{ backgroundColor: "#111113", border: "1px solid #1e1e22", borderRadius: 10, padding: 14, marginBottom: 10 }}>
+    <div style={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 10, padding: 14, marginBottom: 10 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
           {icon}
-          <span style={{ fontSize: 12, fontWeight: 600, color: "white" }}>{title}</span>
+          <span style={{ fontSize: 12, fontWeight: 600, color: "hsl(var(--foreground))" }}>{title}</span>
         </div>
         <div style={{ display: "flex", gap: 5 }}>
-          <button style={{ background: "none", border: "none", color: "#52525b", cursor: "pointer", padding: 0 }}><Plus style={{ width: 13, height: 13 }} /></button>
-          <button style={{ background: "none", border: "none", color: "#52525b", cursor: "pointer", padding: 0 }}><MoreVertical style={{ width: 13, height: 13 }} /></button>
+          <button style={{ background: "none", border: "none", color: "hsl(var(--muted-foreground))", cursor: "pointer", padding: 0 }}><Plus style={{ width: 13, height: 13 }} /></button>
+          <button style={{ background: "none", border: "none", color: "hsl(var(--muted-foreground))", cursor: "pointer", padding: 0 }}><MoreVertical style={{ width: 13, height: 13 }} /></button>
         </div>
       </div>
       {children}
@@ -606,11 +606,11 @@ function EditorSection({ icon, title, children }: { icon: React.ReactNode; title
 function EditorInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <label style={{ fontSize: 8, color: "#52525b", textTransform: "uppercase", letterSpacing: 0.5, display: "block", marginBottom: 3 }}>{label}</label>
+      <label style={{ fontSize: 8, color: "hsl(var(--muted-foreground))", textTransform: "uppercase", letterSpacing: 0.5, display: "block", marginBottom: 3 }}>{label}</label>
       <input value={value} onChange={(e) => onChange(e.target.value)} style={{
         width: "100%", padding: "7px 9px", borderRadius: 5,
-        backgroundColor: "#18181b", border: "1px solid #27272a",
-        color: "white", fontSize: 11, outline: "none",
+        backgroundColor: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))",
+        color: "hsl(var(--foreground))", fontSize: 11, outline: "none",
       }} />
     </div>
   );
@@ -619,11 +619,11 @@ function EditorInput({ label, value, onChange }: { label: string; value: string;
 function EditorTextArea({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <label style={{ fontSize: 8, color: "#52525b", textTransform: "uppercase", letterSpacing: 0.5, display: "block", marginBottom: 3 }}>{label}</label>
+      <label style={{ fontSize: 8, color: "hsl(var(--muted-foreground))", textTransform: "uppercase", letterSpacing: 0.5, display: "block", marginBottom: 3 }}>{label}</label>
       <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={3} style={{
         width: "100%", padding: "7px 9px", borderRadius: 5,
-        backgroundColor: "#18181b", border: "1px solid #27272a",
-        color: "white", fontSize: 11, outline: "none", resize: "none", lineHeight: 1.5,
+        backgroundColor: "hsl(var(--secondary))", border: "1px solid hsl(var(--border))",
+        color: "hsl(var(--foreground))", fontSize: 11, outline: "none", resize: "none", lineHeight: 1.5,
       }} />
     </div>
   );

@@ -187,15 +187,15 @@ function TemplateMiniPreview({ tpl, selected }: { tpl: ResumeTemplate; selected:
 
       {selected && (
         <div style={{
-          position: "absolute", inset: 0, backgroundColor: "rgba(20,184,166,0.15)",
+          position: "absolute", inset: 0, backgroundColor: "hsl(var(--primary) / 0.15)",
           display: "flex", alignItems: "center", justifyContent: "center",
-          border: "3px solid #14b8a6", borderRadius: 6,
+          border: "3px solid hsl(var(--primary))", borderRadius: 6,
         }}>
           <div style={{
-            width: 36, height: 36, borderRadius: "50%", backgroundColor: "#14b8a6",
+            width: 36, height: 36, borderRadius: "50%", backgroundColor: "hsl(var(--primary))",
             display: "flex", alignItems: "center", justifyContent: "center",
           }}>
-            <Check style={{ width: 20, height: 20, color: "white" }} />
+            <Check style={{ width: 20, height: 20, color: "hsl(var(--primary-foreground))" }} />
           </div>
         </div>
       )}
@@ -224,12 +224,12 @@ export default function ResumeTemplatesPage() {
 
         <div style={{ textAlign: "center", marginBottom: 32 }}>
           <h1 style={{
-            fontSize: 30, fontWeight: 700, color: "white",
+            fontSize: 30, fontWeight: 700, color: "hsl(var(--foreground))",
             fontFamily: "var(--font-abhaya-libre)", marginBottom: 10,
           }}>
             Choose a Template for Your Resume
           </h1>
-          <p style={{ fontSize: 13, color: "#71717a", maxWidth: 440, margin: "0 auto", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: "hsl(var(--muted-foreground))", maxWidth: 440, margin: "0 auto", lineHeight: 1.6 }}>
             Select a professional template. Your improved resume data will be automatically filled in.
           </p>
         </div>
@@ -244,9 +244,9 @@ export default function ResumeTemplatesPage() {
                 onClick={() => setActiveCategory(cat.id)}
                 style={{
                   padding: "8px 20px", borderRadius: 20, fontSize: 13, fontWeight: 500,
-                  backgroundColor: isActive ? "#14b8a6" : "#18181b",
-                  border: isActive ? "1px solid #14b8a6" : "1px solid #27272a",
-                  color: isActive ? "white" : "#a1a1aa",
+                  backgroundColor: isActive ? "hsl(var(--primary))" : "hsl(var(--secondary))",
+                  border: isActive ? "1px solid hsl(var(--primary))" : "1px solid hsl(var(--border))",
+                  color: isActive ? "hsl(var(--primary-foreground))" : "hsl(var(--muted-foreground))",
                   cursor: "pointer", display: "flex", alignItems: "center", gap: 6,
                   transition: "all 0.2s",
                 }}
@@ -254,7 +254,7 @@ export default function ResumeTemplatesPage() {
                 {cat.label}
                 <span style={{
                   fontSize: 10, fontWeight: 600,
-                  backgroundColor: isActive ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.05)",
+                  backgroundColor: isActive ? "hsl(var(--primary-foreground) / 0.2)" : "hsl(var(--foreground) / 0.06)",
                   padding: "2px 7px", borderRadius: 10,
                 }}>
                   {count}
@@ -273,8 +273,8 @@ export default function ResumeTemplatesPage() {
                 onClick={() => setSelected(tpl.id)}
                 style={{
                   cursor: "pointer", borderRadius: 12, overflow: "hidden",
-                  border: isSelected ? "2px solid #14b8a6" : "2px solid #1e1e22",
-                  backgroundColor: "#111113",
+                  border: isSelected ? "2px solid hsl(var(--primary))" : "2px solid hsl(var(--border))",
+                  backgroundColor: "hsl(var(--card))",
                   transition: "border-color 0.2s, transform 0.2s",
                   transform: isSelected ? "scale(1.02)" : "scale(1)",
                 }}
@@ -282,17 +282,17 @@ export default function ResumeTemplatesPage() {
                 <TemplateMiniPreview tpl={tpl} selected={isSelected} />
                 <div style={{ padding: "10px 12px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 3 }}>
-                    <h4 style={{ fontSize: 13, fontWeight: 600, color: "white" }}>{tpl.name}</h4>
+                    <h4 style={{ fontSize: 13, fontWeight: 600, color: "hsl(var(--foreground))" }}>{tpl.name}</h4>
                     <span style={{
                       fontSize: 9, fontWeight: 600, textTransform: "uppercase",
-                      color: tpl.category === "simple" ? "#94a3b8" : tpl.category === "modern" ? "#3b82f6" : "#a855f7",
-                      backgroundColor: tpl.category === "simple" ? "rgba(148,163,184,0.1)" : tpl.category === "modern" ? "rgba(59,130,246,0.1)" : "rgba(168,85,247,0.1)",
+                      color: tpl.category === "simple" ? "hsl(var(--muted-foreground))" : tpl.category === "modern" ? "hsl(var(--accent))" : "hsl(var(--primary))",
+                      backgroundColor: tpl.category === "simple" ? "hsl(var(--muted) / 0.5)" : tpl.category === "modern" ? "hsl(var(--accent) / 0.12)" : "hsl(var(--primary) / 0.12)",
                       padding: "2px 6px", borderRadius: 4,
                     }}>
                       {tpl.category}
                     </span>
                   </div>
-                  <p style={{ fontSize: 11, color: "#52525b", lineHeight: 1.4 }}>{tpl.desc}</p>
+                  <p style={{ fontSize: 11, color: "hsl(var(--muted-foreground))", lineHeight: 1.4 }}>{tpl.desc}</p>
                 </div>
               </div>
             );
@@ -305,8 +305,8 @@ export default function ResumeTemplatesPage() {
             disabled={!selected}
             style={{
               padding: "14px 48px", borderRadius: 999, fontSize: 14, fontWeight: 600,
-              backgroundColor: selected ? "#14b8a6" : "#27272a",
-              color: selected ? "white" : "#52525b",
+              backgroundColor: selected ? "hsl(var(--primary))" : "hsl(var(--border))",
+              color: selected ? "hsl(var(--primary-foreground))" : "hsl(var(--muted-foreground))",
               border: "none", cursor: selected ? "pointer" : "not-allowed",
               transition: "all 0.2s",
             }}

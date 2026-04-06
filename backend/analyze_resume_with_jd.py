@@ -2,7 +2,7 @@ import os
 import google.generativeai as genai
 import json
 
-genai.configure(api_key="AIzaSyAFbEH0qaMGKBpPwSAVjSKbcY_t5owkjnk")
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", ""))
 
 def get_ats_analysis(input_prompt):
     try:
@@ -21,6 +21,7 @@ def get_ats_analysis(input_prompt):
         response_text = response_text.strip()
  
         try:
+            
             return json.loads(response_text)
         except json.JSONDecodeError as e:
             print(f"Warning: Failed to parse ATS response as JSON: {e}")

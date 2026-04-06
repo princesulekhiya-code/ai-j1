@@ -6,6 +6,7 @@ import {
   LayoutDashboard, Search, FileText, Briefcase, MessageSquare, Users,
   User, Settings, LogOut, Bell,
 } from "lucide-react";
+import { LogoImage } from "@/components/LogoImage";
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
@@ -33,24 +34,18 @@ export function DashboardLayout({ children, userName = "Marcus Vane", headerTitl
   const pathname = usePathname();
 
   return (
-    <div style={{ display: "flex", height: "100vh", backgroundColor: "#09090b" }}>
+    <div style={{ display: "flex", height: "100vh", backgroundColor: "hsl(var(--background))" }}>
       {/* Sidebar */}
       <aside style={{
-        width: 180, backgroundColor: "black", borderRight: "1px solid #1e1e22",
+        width: 180, backgroundColor: "hsl(var(--card))", borderRight: "1px solid hsl(var(--border))",
         display: "flex", flexDirection: "column",
       }}>
         {/* Logo */}
-        <div style={{ padding: "20px 20px 16px", borderBottom: "1px solid #1e1e22" }}>
+        <div style={{ padding: "20px 20px 16px", borderBottom: "1px solid hsl(var(--border))" }}>
           <Link href="/" style={{ textDecoration: "none" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <div style={{
-                width: 28, height: 28, borderRadius: 6,
-                backgroundColor: "#18181b", border: "1px solid #27272a",
-                display: "flex", alignItems: "center", justifyContent: "center",
-              }}>
-                <div style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: "#a855f7" }} />
-              </div>
-              <span style={{ fontSize: 16, fontWeight: 700, color: "white", letterSpacing: 1 }}>JOBRA</span>
+              <LogoImage size={32} />
+              <span style={{ fontSize: 16, fontWeight: 700, color: "hsl(var(--foreground))", letterSpacing: 1, fontFamily: "var(--font-abhaya)" }}>JOBRA</span>
             </div>
           </Link>
         </div>
@@ -67,9 +62,9 @@ export function DashboardLayout({ children, userName = "Marcus Vane", headerTitl
                   display: "flex", alignItems: "center", gap: 10,
                   padding: "9px 12px", borderRadius: 8, fontSize: 12.5,
                   textDecoration: "none",
-                  color: isActive ? "white" : "#71717a",
-                  backgroundColor: isActive ? "#18181b" : "transparent",
-                  border: isActive ? "1px solid #27272a" : "1px solid transparent",
+                  color: isActive ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))",
+                  backgroundColor: isActive ? "hsl(var(--secondary))" : "transparent",
+                  border: isActive ? "1px solid hsl(var(--border))" : "1px solid transparent",
                   fontWeight: isActive ? 500 : 400,
                 }}
               >
@@ -81,7 +76,7 @@ export function DashboardLayout({ children, userName = "Marcus Vane", headerTitl
         </nav>
 
         {/* Bottom */}
-        <div style={{ padding: "12px 10px", borderTop: "1px solid #1e1e22", display: "flex", flexDirection: "column", gap: 2 }}>
+        <div style={{ padding: "12px 10px", borderTop: "1px solid hsl(var(--border))", display: "flex", flexDirection: "column", gap: 2 }}>
           {bottomMenuItems.map((item) => (
             <Link
               key={item.label}
@@ -90,7 +85,7 @@ export function DashboardLayout({ children, userName = "Marcus Vane", headerTitl
                 display: "flex", alignItems: "center", gap: 10,
                 padding: "9px 12px", borderRadius: 8, fontSize: 12.5,
                 textDecoration: "none",
-                color: item.isLogout ? "#ef4444" : "#71717a",
+                color: item.isLogout ? "hsl(var(--destructive))" : "hsl(var(--muted-foreground))",
               }}
             >
               <item.icon style={{ width: 16, height: 16 }} />
@@ -105,28 +100,28 @@ export function DashboardLayout({ children, userName = "Marcus Vane", headerTitl
         {/* Header */}
         {!hideHeader && (
           <header style={{
-            backgroundColor: "#0c0c10", borderBottom: "1px solid #1e1e22",
+            backgroundColor: "hsl(var(--card))", borderBottom: "1px solid hsl(var(--border))",
             padding: "12px 24px", display: "flex", alignItems: "center", justifyContent: "space-between",
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <h2 style={{ fontSize: 14, fontWeight: 600, color: "white" }}>
+              <h2 style={{ fontSize: 14, fontWeight: 600, color: "hsl(var(--foreground))" }}>
                 {headerTitle || menuItems.find((item) => item.href === pathname)?.label || "Dashboard"}
               </h2>
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              <button style={{ background: "none", border: "none", cursor: "pointer", color: "#71717a", padding: 0, position: "relative" }}>
+              <button style={{ background: "none", border: "none", cursor: "pointer", color: "hsl(var(--muted-foreground))", padding: 0, position: "relative" }}>
                 <Bell style={{ width: 18, height: 18 }} />
                 <div style={{
                   position: "absolute", top: -2, right: -2, width: 8, height: 8,
-                  borderRadius: "50%", backgroundColor: "#ef4444",
+                  borderRadius: "50%", backgroundColor: "hsl(var(--destructive))",
                 }} />
               </button>
 
               <div style={{
                 width: 32, height: 32, borderRadius: "50%",
-                backgroundColor: "#27272a", display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 11, fontWeight: 600, color: "white", cursor: "pointer",
+                backgroundColor: "hsl(var(--border))", display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: 11, fontWeight: 600, color: "hsl(var(--foreground))", cursor: "pointer",
               }}>
                 {userName.split(" ").map((n) => n[0]).join("")}
               </div>
@@ -139,13 +134,13 @@ export function DashboardLayout({ children, userName = "Marcus Vane", headerTitl
 
         {/* Footer */}
         <footer style={{
-          borderTop: "1px solid #1e1e22", padding: "10px 24px",
+          borderTop: "1px solid hsl(var(--border))", padding: "10px 24px",
           display: "flex", justifyContent: "space-between", alignItems: "center",
         }}>
-          <div style={{ fontSize: 10, color: "#3f3f46" }}>
+          <div style={{ fontSize: 10, color: "hsl(var(--muted-foreground))" }}>
             &copy; 2024 JOBRA Inc. All rights reserved.
           </div>
-          <div style={{ display: "flex", gap: 20, fontSize: 10, color: "#3f3f46" }}>
+          <div style={{ display: "flex", gap: 20, fontSize: 10, color: "hsl(var(--muted-foreground))" }}>
             <span>Terms</span>
             <span>Privacy</span>
             <span>Status</span>

@@ -2,7 +2,12 @@ import os
 import google.generativeai as genai
 import json
 
-genai.configure(api_key="AIzaSyAFbEH0qaMGKBpPwSAVjSKbcY_t5owkjnk")
+
+
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", ""))
+
+
+
 
 def get_ats_analysis(input_prompt, retries=2):
     for attempt in range(retries + 1):
@@ -14,6 +19,10 @@ def get_ats_analysis(input_prompt, retries=2):
                     temperature=0.2
                 )
             )
+
+
+
+
             response_text = response.text.strip()
             if not response_text:
                 if attempt < retries:
@@ -21,12 +30,19 @@ def get_ats_analysis(input_prompt, retries=2):
                     time.sleep(2)
                     continue
                 return {"error": "AI service returned empty response. API quota may be exhausted. Please try again later."}
+
+        
             
             if response_text.startswith("```json"):
                 response_text = response_text[7:]
                 if response_text.endswith("```"):
                     response_text = response_text[:-3]
             response_text = response_text.strip()
+
+
+
+
+
      
             try:
                 return json.loads(response_text)
@@ -47,6 +63,10 @@ def get_ats_analysis(input_prompt, retries=2):
                 time.sleep(2)
                 continue
             return {"error": f"Unable to generate ATS analysis: {str(e)}"}
+
+
+
+
  
 
 def analyze_resume_only(resume_text):
@@ -109,4 +129,7 @@ def analyze_resume_only(resume_text):
         **Resume Text:**
         {resume_text}
         """
+
+
+
     return get_ats_analysis(input_prompt)

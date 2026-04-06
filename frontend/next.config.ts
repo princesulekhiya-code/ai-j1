@@ -7,7 +7,10 @@ const nextConfig: NextConfig = {
   eslint: {
     dirs: ["src"],
   },
-  allowedDevOrigins: ["192.168.1.47"],
+  turbopack: {
+    root: ".",
+  },
+  allowedDevOrigins: ["192.168.1.47", "192.168.1.48"],
 };
 
 export default nextConfig;

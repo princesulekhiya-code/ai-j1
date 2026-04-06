@@ -9,7 +9,7 @@ from analyze_resume_with_role import analyze_resume_with_role, load_job_descript
 from analyze_resume_with_jd import analyze_resume_with_jd
 from corrected_resume import generate_improved_resume
 
-genai.configure(api_key="AIzaSyAFbEH0qaMGKBpPwSAVjSKbcY_t5owkjnk")
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", ""))
 
 def extract_text_pdf(pdf_path):
     try:

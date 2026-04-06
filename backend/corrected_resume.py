@@ -3,7 +3,7 @@ import json
 import google.generativeai as genai
 from docx import Document
  
-genai.configure(api_key="AIzaSyAFbEH0qaMGKBpPwSAVjSKbcY_t5owkjnk")
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY", ""))
  
 def generate_improved_resume(resume_text, ats_analysis=None, job_description=None):
     try:

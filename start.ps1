@@ -5,7 +5,7 @@ Write-Host ""
 
 # Start Backend
 Write-Host "  [1/2] Starting Backend (FastAPI)..." -ForegroundColor Yellow
-$backend = Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$PSScriptRoot\backend'; uvicorn main:app --host 127.0.0.1 --port 8000 --reload" -PassThru
+$backend = Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$PSScriptRoot\backend'; python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload" -PassThru
 Start-Sleep -Seconds 3
 Write-Host "  [OK]  Backend running at http://127.0.0.1:8000" -ForegroundColor Green
 
